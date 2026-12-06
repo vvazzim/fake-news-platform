@@ -22,6 +22,9 @@ spec:
             - containerPort: 8000
           env:
             - name: DATABASE_URL
-              value: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/image_db
+              valueFrom:
+              secretKeyRef:
+                name: api-gateway-db-secret
+                key: database-url
             - name: KAFKA_BROKER
               value: kafka:9092
